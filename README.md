@@ -28,6 +28,22 @@
 
 ---
 
+## 功能演示 / Demo
+
+> **42 秒完整流程演示（1080p · 中英双语字幕 · 氛围配乐）**：从曜石暗黑无限画布出发，展示 6 大导演 Skill、自绘模型菜单、Agent 流式分镜自动建图连线、单节点生图回填、视频全模式控镜、本地 FFmpeg 时间线裁切导出 MP4，以及本地 AES-256-GCM 加密模型 API 配置。
+
+<div align="center">
+
+<a href="./docs/assets/demo-1080p.mp4">
+  <img src="./docs/assets/demo-preview.webp" alt="CineForge Studio 1080p 功能演示预览" width="100%" />
+</a>
+
+**[▶ 观看 / 下载完整 1080p 有声演示视频（MP4 · 3.1 MB）](./docs/assets/demo-1080p.mp4)**
+
+</div>
+
+---
+
 ## 核心特性
 
 ### 1. 曜石暗黑电影级无限画布（`CineForge Canvas`）
