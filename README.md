@@ -7,7 +7,7 @@
 **本地优先（Local-First）的 AI 影视与短剧导演无限画布工作台**  
 *Infinite Node Canvas · 6 Director-Grade Agent Skills · Zero-API-Cost Web Automation & BYO Model Gateways*
 
-[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.16-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A524-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-Local_First-0f172a?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
@@ -78,7 +78,7 @@ flowchart LR
 ## 极速部署指南（2 步跑出同款效果）
 
 ### 环境要求
-- **Node.js**：`>= 22.16.0`（推荐使用 Node.js 22 LTS 或 Node.js 24，依赖内置 `node:sqlite` 与 `--env-file-if-exists`）
+- **Node.js**：`>=24`（建议使用 Node.js 24 LTS。完整安装包含要求 Node.js 24 或以上的 `cineforge-canvas`；运行时使用内置 `node:sqlite` 与 `--env-file-if-exists`。）
 - **FFmpeg**：已加入系统 `PATH`（用于画布视频抽帧、缩略图与剪辑拼接；Windows 可通过 `winget install Gyan.FFmpeg` 安装，macOS 可通过 `brew install ffmpeg` 安装）
 - *(可选)* **Aside 桌面端与 CLI**：仅在使用“0 API 成本网页自动化模式”时需要
 - *(可选)* **Blender 4.2+ / 5.x**：仅在使用经典 3D 白膜相机轨道时需要，未安装会自动跳过
