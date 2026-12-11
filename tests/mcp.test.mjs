@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { createStore } from '../server/store.mjs';
+import sharp from 'sharp';
+
+test('Codex 的 MCP 接口与工作台共享任务且不能替用户确认空景', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), '连接-'));
+  const store = createStore({ root });
+  const shot = store.createShot({ title: 'MCP 天台', aspect: '9:16', scenePrompt: '天台空景' });
+  const client = new Client({ name: 'workbench-test', version: '1.0.0' });
+  const transport = new StdioClientTransport({ command: process.execPath, args: [resolve('server/mcp.mjs')], env: { ...process.env, TUNSENG_DATA_DIR: root }, stderr: 'pipe' });
+  await client.connect(transport);
+  t.after(async () => { await client.close(); store.close(); rmSync(root, { recursive: true, force: true }); });
+
+  const available = await client.listTools();
+  const names = available.tools.map((x) => x.name);
+  assert.ok(names.includes('list_shots'));
+  assert.ok(names.includes('claim_task'));
+  assert.equal(names.some((name) => /approve/i.test(name)), false);
+  const result = await client.callTool({ name: 'list_shots', arguments: {} });
+  assert.ok(result.content[0].text.includes('MCP 天台'));
+  const denied = await client.callTool({ name: 'claim_task', arguments: { shotId: shot.id, kind: 'actor' } });
+  assert.equal(denied.isError, true);
+  assert.equal(store.listRuns().length, 0);
+  const claimed = await client.callTool({ name: 'claim_task', arguments: { shotId: shot.id, kind: 'scene' } });
+  assert.equal(claimed.isError ?? false, false);
+  assert.equal(store.listRuns()[0].status, 'running');
+  const run = store.listRuns()[0];
+  store.markSubmitted(run.id, { chatUrl: 'https://chatgpt.com/c/existing' });
+  store.recoverInterruptedRuns();
+  mkdirSync(join(root, 'incoming'));
+  const filePath = join(root, 'incoming', 'existing.png');
+  writeFileSync(filePath, await sharp({ create: { width: 9, height: 16, channels: 3, background: '#777777' } }).png().toBuffer());
+  const reported = await client.callTool({ name: 'report_result', arguments: { runId: run.id, filePath } });
+  assert.equal(reported.isError ?? false, false);
+  assert.equal(store.getRun(run.id).status, 'completed');
+  const asset = store.getAsset(store.getShot(shot.id).sceneAssetId);
+  assert.equal(asset.provenance.runId, run.id);
+  assert.equal(asset.provenance.chatUrl, 'https://chatgpt.com/c/existing');
+  assert.equal(store.listRuns().length, 1);
+});

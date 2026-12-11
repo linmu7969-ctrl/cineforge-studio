@@ -1,0 +1,260 @@
+.cineforge-workspace {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #111213;
+  color: #ededed;
+}
+
+.cineforge-workspace-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 52px;
+  padding: 8px 18px;
+  background: linear-gradient(180deg, #1a1b1d 0%, #151618 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+.cineforge-workspace-bar strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #e9ecee;
+}
+
+.cineforge-workspace-bar strong::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b1f9f3;
+  box-shadow: 0 0 0 3px rgba(177, 249, 243, 0.12), 0 0 12px rgba(177, 249, 243, 0.45);
+}
+
+/* 分段胶囊视图切换 */
+.cineforge-workspace-bar nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(8, 9, 10, 0.6);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.cineforge-workspace button {
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #c9c9c9;
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.cineforge-workspace button:enabled:hover,
+.cineforge-workspace button[aria-pressed="true"] {
+  background: #363636;
+  color: #fff;
+}
+
+.cineforge-workspace-bar nav button {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: #8d9298;
+}
+
+.cineforge-workspace-bar nav button:enabled:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e7ea;
+}
+
+.cineforge-workspace-bar nav button[aria-pressed="true"] {
+  border-color: rgba(177, 249, 243, 0.28);
+  background: linear-gradient(180deg, rgba(177, 249, 243, 0.16), rgba(177, 249, 243, 0.07));
+  color: #dffffb;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.cineforge-workspace-bar nav button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cineforge-workspace button:focus-visible {
+  outline: 2px solid #b1f9f3;
+  outline-offset: 2px;
+}
+
+.cineforge-workspace iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #111213;
+}
+
+.cineforge-workspace > p,
+.cineforge-workspace-error {
+  margin: auto;
+  padding: 20px;
+  white-space: pre-wrap;
+  color: #9aa0a6;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.cineforge-workspace-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 520px;
+  text-align: center;
+}
+
+.cineforge-workspace-error p {
+  margin: 0;
+  color: #f0b8a8;
+}
+
+.cineforge-workspace-error button {
+  padding: 7px 18px;
+  border-color: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: #1d1f21;
+  color: #dfe3e6;
+}
+
+@media (max-width: 720px) {
+  .cineforge-workspace-bar {
+    gap: 10px;
+    padding: 6px 10px;
+  }
+
+  .cineforge-workspace-bar strong {
+    max-width: 110px;
+  }
+
+  .cineforge-workspace-bar nav button {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cineforge-workspace button {
+    transition: none;
+  }
+}
+
+
+/* ===== Tactile keycap layer (Linear / Raycast / Resolve style) ===== */
+.cineforge-workspace {
+  --key-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cineforge-workspace-bar strong::before {
+  box-shadow: 0 0 0 3px rgba(177, 249, 243, 0.08), 0 0 8px rgba(177, 249, 243, 0.3);
+}
+
+.cineforge-workspace-bar nav {
+  background: rgba(7, 8, 10, 0.7);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.cineforge-workspace-bar nav button {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition:
+    background 140ms var(--key-ease),
+    color 140ms var(--key-ease),
+    border-color 140ms var(--key-ease),
+    box-shadow 140ms var(--key-ease),
+    transform 140ms var(--key-ease);
+}
+
+.cineforge-workspace-bar nav button:enabled:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #eef1f3;
+}
+
+.cineforge-workspace-bar nav button:enabled:active {
+  transform: translateY(1px) scale(0.975);
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+  transition-duration: 50ms;
+}
+
+.cineforge-workspace-bar nav button[aria-pressed="true"] {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #30333a, #22252b);
+  color: #e9fffc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cineforge-workspace-bar nav button[aria-pressed="true"]:enabled:hover {
+  background: linear-gradient(180deg, #373a42, #272a31);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f2fffd;
+}
+
+.cineforge-workspace-bar nav button[aria-pressed="true"]:enabled:active {
+  background: linear-gradient(180deg, #1c1e23, #202328);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.cineforge-workspace-bar nav button:disabled {
+  transform: none;
+}
+
+.cineforge-workspace-error button {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.45);
+  transition:
+    background 140ms var(--key-ease),
+    border-color 140ms var(--key-ease),
+    box-shadow 140ms var(--key-ease),
+    transform 140ms var(--key-ease);
+}
+
+.cineforge-workspace-error button:enabled:hover {
+  background: #26282b;
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.cineforge-workspace-error button:enabled:active {
+  transform: translateY(1px) scale(0.975);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+  transition-duration: 50ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cineforge-workspace-bar nav button,
+  .cineforge-workspace-error button {
+    transition: none;
+  }
+}

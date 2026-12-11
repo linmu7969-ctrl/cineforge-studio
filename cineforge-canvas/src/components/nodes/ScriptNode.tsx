@@ -1,0 +1,119 @@
+import { memo } from "react";
+import { Handle, Position, type NodeProps, type Node, useReactFlow } from "@xyflow/react";
+import { cn } from "@/lib/utils";
+import { useCanvasStore } from "@/store/canvasStore";
+import { workbenchProjectId } from "@/lib/workbenchApi";
+
+interface ScriptNodeData extends Record<string, unknown> {
+  title?: string;
+  content?: string;
+}
+
+type ScriptNodeType = Node<ScriptNodeData, "script">;
+
+const defaultContent = `第一集：咖啡馆对峙
+角色：陈默(男主,面容冷峻)、林小婉(女主,眼神忧郁)
+场景1：咖啡馆
+陈默坐在窗边，咖啡已凉。林小婉走进来，走到他对面坐下。
+林小婉提高音量说："你到底还要躲我到什么时候？"
+陈默不正眼看她，声音低沉："我没有躲你。"
+林小婉眼眶红了，说："你知道我有多担心吗？"
+陈默转过头，无声地冷笑了一下，说："当初你离开的时候，怎么没想过我会担心？"`;
+
+function ScriptIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <path
+        d="M4 1h8a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M6 5h4M6 8h4M6 11h2"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function ScriptNode({ id, data, selected }: NodeProps<ScriptNodeType>) {
+  const { title = "剧本", content = defaultContent } = data;
+  const { deleteElements } = useReactFlow();
+  const updateNode = useCanvasStore(state => state.updateNodeData);
+  const editing = selected && Boolean(workbenchProjectId());
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteElements({ nodes: [{ id }] });
+  };
+
+  return (
+    <div
+      className={cn(
+        "h-full w-full overflow-visible rounded-[4px] border bg-[#212121] flex flex-col transition-shadow group relative",
+        selected ? "border-[#09caf5] shadow-[0_0_0_2px_rgba(9,202,245,0.3)]" : "border-[#363636]",
+        !selected && "hover:shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+      )}
+    >
+      {/* Delete button - visible when selected */}
+      {selected && (
+        <button
+          onClick={handleDelete}
+          className="absolute -top-2 -right-2 z-10 w-5 h-5 bg-[#f53f3f] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#ff6a6f]"
+          aria-label="Delete node"
+        >
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M2 2L8 8M8 2L2 8" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
+
+      {/* Left Handle (target) — positioned on left edge by React Flow,
+          shown as a "+" circle via globals.css when node is hovered */}
+      <Handle
+        type="target"
+        position={Position.Left}
+        id="target"
+        style={{ width: 20, height: 20 }}
+      />
+
+      {/* Right Handle (source) */}
+      <Handle
+        type="source"
+        position={Position.Right}
+        id="source"
+        style={{ width: 20, height: 20 }}
+      />
+
+      {/* Header */}
+      <div className="flex items-center gap-2 border-b border-[#363636] px-3 py-2">
+        <ScriptIcon className="text-[#f7f7f7]" />
+        {editing ? <input className="nodrag w-full bg-transparent text-sm outline-none" aria-label="剧本标题"
+          defaultValue={title} onBlur={event => updateNode(id, { title: event.target.value })} />
+          : <span className="text-sm font-semibold text-[#f7f7f7]">{title}</span>}
+      </div>
+
+      {/* Content */}
+      <div className="min-h-0 flex-1 overflow-hidden p-3">
+        {editing ? <textarea className="nodrag nowheel nopan size-full resize-none bg-transparent text-xs leading-5 outline-none"
+          aria-label="剧本正文" placeholder="输入剧本内容" defaultValue={data.content || ''}
+          onBlur={event => updateNode(id, { content: event.target.value })} /> :
+        <p className="whitespace-pre-wrap text-xs font-normal leading-[1.55] text-[#d5d5d5]">
+          {content}
+        </p>}
+      </div>
+
+    </div>
+  );
+}
+
+export default memo(ScriptNode);

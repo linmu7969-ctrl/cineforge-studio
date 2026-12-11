@@ -1,0 +1,412 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+
+@source not "../../docs/user-manual";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: -apple-system, "system-ui", "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
+
+
+:root {
+  --background: #141414;
+  --foreground: #f7f7f7;
+  --card: #1f1f1f;
+  --card-foreground: #f7f7f7;
+  --popover: #1c1d29;
+  --popover-foreground: #f7f7f7;
+  --primary: #09caf5;
+  --primary-foreground: #fff;
+  --secondary: #363636;
+  --secondary-foreground: #f7f7f7;
+  --muted: #363636;
+  --muted-foreground: #919191;
+  --accent: #353639;
+  --accent-foreground: #f7f7f7;
+  --destructive: #f53f3f;
+  --border: #525252;
+  --input: #525252;
+  --ring: #09caf5;
+  --chart-1: #09caf5;
+  --chart-2: #3d9bff;
+  --chart-3: #64d959;
+  --chart-4: #ff9a2d;
+  --chart-5: #f53f3f;
+  --radius: 8px;
+  --sidebar: #171717;
+  --sidebar-foreground: #f7f7f7;
+  --sidebar-primary: #09caf5;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #353639;
+  --sidebar-accent-foreground: #f7f7f7;
+  --sidebar-border: #363636;
+  --sidebar-ring: #09caf5;
+
+  
+  --bg-page: #141414;
+  --bg-canvas: #171717;
+  --bg-surface: #171717;
+  --bg-surface-elevated: #363636;
+  --bg-surface-secondary: #363636;
+  --bg-overlay: #000000b2;
+  --bg-topbar-btn: #2c2c2d;
+  --bg-topbar-btn-hover: #1b1b20;
+  --bg-topbar-hover: #303030;
+  --bg-topbar-msg-hover: #2a2d3d;
+
+  --color-fg-default: #f7f7f7;
+  --color-fg-muted: #919191;
+  --color-text-light: #ccc;
+  --color-text-lighter: #999;
+  --color-caption: #fff;
+  --color-caption-light: #999;
+
+  --color-neutral-0: #fff;
+  --color-neutral-50: #f7f7f7;
+  --color-neutral-100: #f2f3f5;
+  --color-neutral-200: #e5e6ec;
+  --color-neutral-300: #e3e3e3;
+  --color-neutral-400: #c4c4c4;
+  --color-neutral-400: #c4c4c4;
+  --color-neutral-500: #919191;
+  --color-neutral-600: #86909c;
+  --color-neutral-700: #525252;
+  --color-neutral-800: #363636;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #141414;
+
+  --border-default: #525252;
+  --border-muted: #363636;
+  --border-strong: #fff;
+  --border-emphasis: #86909c;
+  --border-hair-color: #525252;
+  --border-brand: #09caf5;
+
+  --input-bg: #171717;
+  --input-border: #525252;
+  --input-border-hover: #86909c;
+  --input-border-focus: #09caf5;
+  --input-placeholder: #86909c;
+
+  --color-danger: #ff6a6f;
+  --color-red-400: #f76560;
+  --color-red-500: #f53f3f;
+  --color-red-700: #cb272d;
+  --color-blue-400: #3d9bff;
+  --color-blue-500: #147dff;
+  --color-blue-600: #206ccf;
+  --color-green-400: #85ff75;
+  --color-green-500: #64d959;
+  --color-green-600: #4ec740;
+  --color-yellow-400: #ff9a2d;
+  --color-yellow-500: #ff7d00;
+  --color-amber-400: lab(80.16% 16.60 99.21);
+  --color-amber-500: lab(72.72% 31.87 97.94);
+  --color-brand-300: #5ddcff;
+  --color-brand-400: #09caf5;
+  --color-brand-500: #3d9bff;
+  --color-brand-600: #05a3c5;
+
+  --color-background-hover: #353639;
+  --color-background-normal: #262626;
+  --color-background-popover: #1c1d29;
+  --color-background-secondary: #1c1d29;
+  --color-background-select-dropdown: #1c1d29;
+  --color-modal-background: #2a2d3d;
+
+  --canvas-shadow-menu: 0 8px 32px #00000026, 0 2px 8px #0000001a;
+  --canvas-shadow-dropdown: 0px 4px 10px #00000040, 0px 2px 4px #0000004d;
+  --canvas-shadow-panel: 0px 2px 5px #00000026;
+  
+  --canvas-controls-bg: #262626;
+  --canvas-controls-border: #363636;
+  --canvas-controls-text: #fff;
+  --canvas-controls-hover: #ffffff1a;
+  --z-panel: 400;
+  --z-modal: 500;
+  --fg-default: #f7f7f7;
+  --fg-muted: #919191;
+  --panel-transparent-shadow: 0px 4px 10px 0px #0000001a;
+  --drop-shadow-sm: 0 1px 2px #00000026;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: oklch(from var(--ring) l c h / 0.5);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+
+.react-flow__edge-path {
+  stroke: #86909c;
+  stroke-width: 2;
+  transition: stroke 0.15s ease, stroke-width 0.15s ease;
+}
+
+/* Edge hover - wider hit area */
+.react-flow__edge-interaction {
+  stroke-width: 20;
+  stroke: transparent;
+  cursor: pointer;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #09caf5 !important;
+  stroke-width: 2.5 !important;
+  filter: drop-shadow(0 0 4px rgba(9, 202, 245, 0.6));
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #09caf5;
+  stroke-width: 2.5;
+}
+
+/* Show the delete button when the edge is selected or hovered */
+.react-flow__edge:hover [data-edge-delete],
+.react-flow__edge.selected [data-edge-delete] {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #09caf5;
+  stroke-width: 2.5;
+}
+
+/* Edge animation on connection */
+@keyframes edge-dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Edge selected pulse animation */
+@keyframes edge-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    stroke-width: 3;
+  }
+  50% {
+    opacity: 0.15;
+    stroke-width: 5;
+  }
+}
+
+/* Edge flow animation (dashed stroke scrolling) */
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Edge flowing pulse keyframes */
+@keyframes edge-pulse-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.react-flow__edge--animated .react-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: edge-dash 0.5s linear infinite;
+}
+
+/* ============================================ */
+/* Node Handle — single source of truth for "+" */
+/* ============================================ */
+
+
+.react-flow__handle {
+  width: 20px;
+  height: 20px;
+  background: #1f1f1f;
+  border: 1.2px solid #86909c;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: auto !important;
+  z-index: 20;
+  transition: opacity 0.15s ease, background 0.15s ease,
+    border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease;
+  /* Make the hit area larger than the visual circle */
+  /* The handle's visible center is at node border; we don't move it
+     because React Flow uses the handle position for connection logic. */
+}
+
+/* Show handle when the node is hovered */
+.react-flow__node:hover .react-flow__handle,
+.react-flow__node.selected .react-flow__handle {
+  opacity: 1;
+}
+
+/* Handle hover / connecting state — turn cyan */
+.react-flow__handle:hover,
+.react-flow__handle.connecting {
+  background: #09caf5;
+  border-color: #09caf5;
+  box-shadow: 0 0 8px rgba(9, 202, 245, 0.6);
+}
+
+/* Valid drop target — green */
+.react-flow__handle.valid {
+  background: #64d959;
+  border-color: #64d959;
+  box-shadow: 0 0 8px rgba(100, 217, 89, 0.6);
+}
+
+/* Connection line style */
+.react-flow__connection-path {
+  stroke: #09caf5;
+  stroke-width: 2;
+}
+
+/* "+" icon rendered inside the handle via ::before pseudo-element */
+.react-flow__handle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  /* Two perpendicular lines forming a "+" */
+  background:
+    linear-gradient(to bottom, transparent 3px, currentColor 3px, currentColor 5px, transparent 5px),
+    linear-gradient(to right, transparent 3px, currentColor 3px, currentColor 5px, transparent 5px);
+  background-size: 100% 100%, 100% 100%;
+  transform: translate(-50%, -50%);
+  color: #86909c;
+}
+
+/* "+" turns cyan on hover/connecting */
+.react-flow__handle:hover::before,
+.react-flow__handle.connecting::before {
+  color: #171717;
+}
+
+/* Hide the "+" decoration when actively connecting (the line itself shows) */
+.react-flow__handle.connecting::before,
+.react-flow__handle.valid::before {
+  opacity: 0;
+}
+
+/* Selection box */
+.react-flow__selection {
+  background: rgba(9, 202, 245, 0.1) !important;
+  border: 1px solid #09caf5 !important;
+  border-radius: 4px;
+}
+
+/* Attribution Link */
+.react-flow__attribution {
+  background: transparent !important;
+}
+
+.react-flow__attribution a {
+  color: #525252 !important;
+}
+
+
+.react-flow__panel.react-flow__minimap.cineforge-minimap {
+  right: auto;
+  bottom: 54px;
+  left: 152px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+}
+
+@media (max-width: 639px) {
+  .react-flow__panel.react-flow__minimap.cineforge-minimap {
+    bottom: 107px;
+    left: 128px;
+  }
+}
+
+
+.tiny-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #86909c transparent;
+}
+
+.tiny-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.tiny-scrollbar::-webkit-scrollbar-track {
+  background: 0 0;
+}
+
+.tiny-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #86909c;
+  border-radius: 3px;
+}
+
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
